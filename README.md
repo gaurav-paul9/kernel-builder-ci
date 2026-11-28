@@ -9,8 +9,8 @@ Instead of producing AnyKernel3 flashable `.zip` files, this CI downloads the of
 ## 🚀 Features
 
 - **Multi-ROM Support**:
-  - **Yaap** (Android 16 / seventeen)
-  - **Lunaris** (Android 16 / seventeen)
+  - **Yaap** (Android 17 / seventeen)
+  - **Lunaris** (Android 16.2 / sixteen-qpr2)
 - **4 Boot Image Variants** per build:
   1. `boot.img` — Clean / Vanilla ROM kernel.
   2. `boot-ksun.img` — [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) (dev branch).
@@ -23,17 +23,17 @@ Instead of producing AnyKernel3 flashable `.zip` files, this CI downloads the of
 ---
 
 ## 🛠️ How to Trigger a Build
-
-1. Go to the **Actions** tab in this repository.
-2. Select **OnePlus 12R (Aston) Kernel CI** from the left sidebar.
-3. Click **Run workflow**.
-4. Configure options:
+1. Fork this repo.
+2. Go to the **Actions** tab in this repository.
+3. Select **OnePlus 12R (Aston) Kernel CI** from the left sidebar.
+4. Click **Run workflow**.
+5. Configure options:
    - **Target ROM**: Choose `Yaap` or `Lunaris`.
    - **Root variant to build**: Select `all` (default) or build a single variant (`vanilla`, `ksun`, `ksun-susfs`, `resukisu-susfs`).
    - **AOSP Clang version**: `clang-r563880c` (recommended for Android 16/QPR2) or older versions.
    - **Kernel Branch**: (Optional) Override branch (defaults to `seventeen`).
    - **Custom base boot.img URL**: (Optional) Custom mirror URL for base `boot.img`.
-5. Click **Run workflow**.
+6. Click **Run workflow**.
 
 ---
 
@@ -73,15 +73,3 @@ fastboot reboot
 | **Magiskboot** | [topjohnwu/Magisk](https://github.com/topjohnwu/Magisk) | `v28.1` |
 
 ---
-
-## 📢 Telegram Channel Auto-Posting Setup
-
-The workflow includes automated release broadcasting to a Telegram channel upon successful completion:
-
-1. Create a bot using [@BotFather](https://t.me/BotFather) on Telegram and copy the Bot Token.
-2. Create your Telegram Channel / Group and add your bot as an **Administrator** with "Post Messages" permission.
-3. In this GitHub repository, navigate to **Settings** $\rightarrow$ **Secrets and variables** $\rightarrow$ **Actions** and add two Repository Secrets:
-   - `TELEGRAM_BOT_TOKEN`: The token from BotFather (e.g., `123456789:ABCdefGHI...`)
-   - `TELEGRAM_CHAT_ID`: The channel ID (e.g., `@your_channel_name` or numeric `-100xxxxxxxxxx`)
-4. Subsequent builds will automatically publish an announcement with release notes, commit SHAs, and download links directly to your channel!
-
