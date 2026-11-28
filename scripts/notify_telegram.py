@@ -104,6 +104,9 @@ def main():
 📦 <b>Available Boot Images:</b>
 {boot_summary}
 
+📲 <b>KernelSU-Next Manager:</b>
+👉 <a href="https://t.me/ksunext_ci">Download Manager APK (@ksunext_ci)</a>
+
 ⚡ <b>Flash Command:</b>
 <code>fastboot flash boot &lt;boot_image_name&gt;.img</code>
 

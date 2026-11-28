@@ -96,7 +96,7 @@ def main():
             "desc": "KernelSU-Next official dev branch",
             "root_info": "KernelSU-Next (branch `dev`)",
             "susfs_info": "None",
-            "manager_info": "KernelSU-Next Manager APK"
+            "manager_info": "[KernelSU-Next Manager APK](https://t.me/ksunext_ci)"
         },
         "ksun-susfs": {
             "file": "boot-ksun-susfs.img",
@@ -104,7 +104,7 @@ def main():
             "desc": "KernelSU-Next (pershoot dev-susfs) with full SuSFS v1.5.5 kernel patches",
             "root_info": "KernelSU-Next (pershoot branch `dev-susfs`)",
             "susfs_info": "SuSFS v1.5.5 (`gki-android13-5.15`)",
-            "manager_info": "KernelSU-Next Manager APK + SuSFS Manager APK"
+            "manager_info": "[KernelSU-Next Manager APK](https://t.me/ksunext_ci) + SuSFS Manager APK"
         },
         "resukisu-susfs": {
             "file": "boot-resuki-susfs.img",
@@ -112,7 +112,7 @@ def main():
             "desc": "BakaSU / ReSukiSU (main branch) with full SuSFS v1.5.5 kernel patches",
             "root_info": "BakaSU / ReSukiSU (branch `main`)",
             "susfs_info": "SuSFS v1.5.5 (`gki-android13-5.15`)",
-            "manager_info": "KernelSU Manager / KernelSU-Next Manager / BakaSU Manager + SuSFS Manager"
+            "manager_info": "[KernelSU-Next Manager APK](https://t.me/ksunext_ci) / KernelSU Manager / BakaSU Manager + SuSFS Manager"
         }
     }
 
@@ -164,6 +164,7 @@ def main():
 - **Kernel Tree:** {k_ref_md}
 - **Modules Tree:** {m_ref_md}
 - **ROM Directory:** [{rom_dir_url}]({rom_dir_url})
+- **KernelSU-Next Manager:** [Download Latest APK (@ksunext_ci)](https://t.me/ksunext_ci)
 - **KernelSU-Next:** [KernelSU-Next/KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) (`dev`)
 - **KernelSU-Next (SuSFS):** [pershoot/KernelSU-Next](https://github.com/pershoot/KernelSU-Next/tree/dev-susfs) (`dev-susfs`)
 - **SuSFS (simonpunk):** [simonpunk/susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) (`gki-android13-5.15`)
