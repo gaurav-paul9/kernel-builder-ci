@@ -63,6 +63,7 @@ jobs:
       modules_branch: ${{ steps.set-urls.outputs.modules_branch }}
       dt_repo: ${{ steps.set-urls.outputs.dt_repo }}
       dt_branch: ${{ steps.set-urls.outputs.dt_branch }}
+      dt_sha: ${{ steps.set-urls.outputs.dt_sha }}
       latest_rom_zip: ${{ steps.get-rom-info.outputs.latest_rom_zip }}
     steps:
       - name: Checkout Repository
@@ -124,6 +125,9 @@ jobs:
           echo "dt_repo=$DT_REPO" >> $GITHUB_OUTPUT
           echo "dt_branch=$DT_BRANCH" >> $GITHUB_OUTPUT
 
+          DT_SHA=$(git ls-remote "${DT_REPO}.git" "refs/heads/${DT_BRANCH}" 2>/dev/null | awk '{print $1}' || echo "")
+          echo "dt_sha=$DT_SHA" >> $GITHUB_OUTPUT
+
   build:
     name: "Build ${{ matrix.variant }}"
     needs: prepare
@@ -137,10 +141,22 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Free Disk Space
+        run: |
+          echo "==> Disk space before cleanup:"
+          df -h /
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /usr/local/lib/android
+          sudo rm -rf /opt/ghc
+          sudo rm -rf /opt/hostedtoolcache/CodeQL
+          sudo docker image prune -a -f 2>/dev/null || true
+          echo "==> Disk space after cleanup:"
+          df -h /
+
       - name: Setup SWAP Space
         uses: pierotofy/set-swap-space@master
         with:
-          swap-size-gb: 16
+          swap-size-gb: 12
 
       - name: Install Build Dependencies
         run: |
@@ -184,7 +200,8 @@ jobs:
               ;;
           esac
           echo "Downloading Clang from: $CLANG_URL"
-          curl -fLO "$CLANG_URL"
+          sleep $(( (RANDOM % 8) + 1 ))
+          curl -fLO --retry 5 --retry-delay 5 --retry-all-errors "$CLANG_URL"
           tar -xf "$(basename "$CLANG_URL")" -C toolchains/${CLANG_VER}
           rm -f "$(basename "$CLANG_URL")"
 
@@ -195,9 +212,6 @@ jobs:
 
           echo "==> Cloning Modules repository into sm8550-modules: ${{ needs.prepare.outputs.modules_repo }} (branch: ${{ needs.prepare.outputs.modules_branch }})"
           git clone --depth=1 -b "${{ needs.prepare.outputs.modules_branch }}" "${{ needs.prepare.outputs.modules_repo }}.git" sm8550-modules
-
-          echo "==> Cloning Devicetrees repository into sm8550-devicetrees: ${{ needs.prepare.outputs.dt_repo }} (branch: ${{ needs.prepare.outputs.dt_branch }})"
-          git clone --depth=1 -b "${{ needs.prepare.outputs.dt_branch }}" "${{ needs.prepare.outputs.dt_repo }}.git" sm8550-devicetrees || echo "Devicetrees clone skipped or branch not found"
 
           echo "==> Verifying and setting up oplus_cpu thermal symlinks..."
           mkdir -p sm8550/kernel/oplus_cpu
@@ -400,13 +414,8 @@ jobs:
           cd ../sm8550-modules
           MODULES_SHA=$(git rev-parse HEAD)
           MODULES_SHORT_SHA=$(git rev-parse --short HEAD)
-          DT_SHA=""
-          DT_SHORT_SHA=""
-          if [ -d "${GITHUB_WORKSPACE}/sm8550-devicetrees/.git" ]; then
-            cd "${GITHUB_WORKSPACE}/sm8550-devicetrees"
-            DT_SHA=$(git rev-parse HEAD 2>/dev/null || echo "")
-            DT_SHORT_SHA=$(git rev-parse --short HEAD 2>/dev/null || echo "")
-          fi
+          DT_SHA="${{ needs.prepare.outputs.dt_sha }}"
+          DT_SHORT_SHA="${DT_SHA:0:7}"
           cd "${GITHUB_WORKSPACE}/sm8550"
 
           VARIANT="${{ matrix.variant }}"
