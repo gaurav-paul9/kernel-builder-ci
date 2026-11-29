@@ -63,12 +63,13 @@ fastboot reboot
 | **Yaap Kernel** | [gaurav-paul9/android_kernel_oneplus_sm8550](https://github.com/gaurav-paul9/android_kernel_oneplus_sm8550) | `seventeen` |
 | **Yaap Modules** | [gaurav-paul9/android_kernel_oneplus_sm8550-modules](https://github.com/gaurav-paul9/android_kernel_oneplus_sm8550-modules) | `seventeen` |
 | **Yaap Base boot.img** | [files.gauravbuilds.xyz/release/aston/Yaap/imgs-17/boot.img](https://files.gauravbuilds.xyz/release/aston/Yaap/imgs-17/boot.img) | — |
-| **Lunaris Kernel** | [OnePlus12R-development/android_kernel_oneplus_sm8550](https://github.com/OnePlus12R-development/android_kernel_oneplus_sm8550) | `seventeen` |
-| **Lunaris Modules** | [gaurav-paul9/android_kernel_oneplus_sm8550-modules](https://github.com/gaurav-paul9/android_kernel_oneplus_sm8550-modules) | `lunaris` |
+| **Lunaris Kernel** | [gaurav-paul9/android_kernel_oneplus_sm8550](https://github.com/gaurav-paul9/android_kernel_oneplus_sm8550) | `lunaris-16.2` |
+| **Lunaris Modules** | [gaurav-paul9/android_kernel_oneplus_sm8550-modules](https://github.com/gaurav-paul9/android_kernel_oneplus_sm8550-modules) | `lunaris-16.2` |
+| **Lunaris Devicetrees** | [gaurav-paul9/android_kernel_oneplus_sm8550-devicetrees](https://github.com/gaurav-paul9/android_kernel_oneplus_sm8550-devicetrees) | `lunaris-16.2` |
 | **Lunaris Base boot.img**| [files.gauravbuilds.xyz/release/aston/Lunaris/imgs/boot.img](https://files.gauravbuilds.xyz/release/aston/Lunaris/imgs/boot.img) | — |
 | **KernelSU-Next** | [KernelSU-Next/KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) | `dev` |
 | **KernelSU-Next (SuSFS)**| [pershoot/KernelSU-Next](https://github.com/pershoot/KernelSU-Next) | `dev-susfs` |
-| **SuSFS** | [simonpunk/susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) | `gki-android14-5.15` |
+| **SuSFS** | [simonpunk/susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) | `gki-android13-5.15` |
 | **BakaSU** | [Baka-SU/BakaSU](https://github.com/Baka-SU/BakaSU) | `main` |
 | **Magiskboot** | [topjohnwu/Magisk](https://github.com/topjohnwu/Magisk) | `v28.1` |
 

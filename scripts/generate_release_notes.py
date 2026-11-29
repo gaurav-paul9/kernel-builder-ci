@@ -50,6 +50,10 @@ def main():
     kernel_short_sha = ""
     modules_sha = ""
     modules_short_sha = ""
+    dt_sha = ""
+    dt_short_sha = ""
+    dt_repo = ""
+    dt_branch = ""
 
     for mf in sorted(meta_files):
         env_data = parse_env_file(mf)
@@ -62,6 +66,13 @@ def main():
         if not modules_sha and env_data.get("MODULES_SHA"):
             modules_sha = env_data["MODULES_SHA"]
             modules_short_sha = env_data.get("MODULES_SHORT_SHA", modules_sha[:7])
+        if not dt_sha and env_data.get("DT_SHA"):
+            dt_sha = env_data["DT_SHA"]
+            dt_short_sha = env_data.get("DT_SHORT_SHA", dt_sha[:7])
+        if not dt_repo and env_data.get("DT_REPO"):
+            dt_repo = env_data["DT_REPO"]
+        if not dt_branch and env_data.get("DT_BRANCH"):
+            dt_branch = env_data["DT_BRANCH"]
         if env_data.get("SUBLEVEL"):
             sublevel = env_data["SUBLEVEL"]
 
@@ -77,6 +88,15 @@ def main():
         m_ref_md = f"[{m_repo}]({m_repo}) (`{m_branch}`) @ [`{modules_short_sha}`]({m_commit_url})"
     else:
         m_ref_md = f"[{m_repo}]({m_repo}) (`{m_branch}`)"
+
+    dt_ref_md = ""
+    if dt_repo:
+        dt_repo_clean = dt_repo.rstrip(".git")
+        if dt_sha:
+            dt_commit_url = f"{dt_repo_clean}/commit/{dt_sha}"
+            dt_ref_md = f"[{dt_repo_clean}]({dt_repo_clean}) (`{dt_branch}`) @ [`{dt_short_sha}`]({dt_commit_url})"
+        else:
+            dt_ref_md = f"[{dt_repo_clean}]({dt_repo_clean}) (`{dt_branch}`)"
 
     rom_dir_url = f"https://files.gauravbuilds.xyz/release/aston/{rom}/"
 
@@ -143,6 +163,8 @@ def main():
 
     boot_imgs_md = "\n".join(boot_lines)
 
+    dt_line = f"- **Devicetrees:** {dt_ref_md}\n" if dt_ref_md else ""
+
     md = f"""# 🚀 {rom} OnePlus 12R (Aston / SM8550) Kernel Release
 
 ### 📱 Target ROM & Build Information
@@ -163,7 +185,7 @@ def main():
 ### 🔗 Source References & Commit SHAs
 - **Kernel Tree:** {k_ref_md}
 - **Modules Tree:** {m_ref_md}
-- **ROM Directory:** [{rom_dir_url}]({rom_dir_url})
+{dt_line}- **ROM Directory:** [{rom_dir_url}]({rom_dir_url})
 - **KernelSU-Next Manager:** [Download Latest APK (@ksunext_ci)](https://t.me/ksunext_ci)
 - **KernelSU-Next:** [KernelSU-Next/KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) (`dev`)
 - **KernelSU-Next (SuSFS):** [pershoot/KernelSU-Next](https://github.com/pershoot/KernelSU-Next/tree/dev-susfs) (`dev-susfs`)

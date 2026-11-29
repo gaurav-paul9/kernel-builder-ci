@@ -61,6 +61,8 @@ jobs:
       kernel_branch: ${{ steps.set-urls.outputs.kernel_branch }}
       modules_repo: ${{ steps.set-urls.outputs.modules_repo }}
       modules_branch: ${{ steps.set-urls.outputs.modules_branch }}
+      dt_repo: ${{ steps.set-urls.outputs.dt_repo }}
+      dt_branch: ${{ steps.set-urls.outputs.dt_branch }}
       latest_rom_zip: ${{ steps.get-rom-info.outputs.latest_rom_zip }}
     steps:
       - name: Checkout Repository
@@ -95,12 +97,16 @@ jobs:
             K_BRANCH="seventeen"
             M_REPO="https://github.com/gaurav-paul9/android_kernel_oneplus_sm8550-modules"
             M_BRANCH="seventeen"
+            DT_REPO="https://github.com/gaurav-paul9/android_kernel_oneplus_sm8550-devicetrees"
+            DT_BRANCH="seventeen"
           else
             BOOT_URL="https://files.gauravbuilds.xyz/release/aston/Lunaris/imgs/boot.img"
             K_REPO="https://github.com/gaurav-paul9/android_kernel_oneplus_sm8550"
             K_BRANCH="lunaris-16.2"
             M_REPO="https://github.com/gaurav-paul9/android_kernel_oneplus_sm8550-modules"
             M_BRANCH="lunaris-16.2"
+            DT_REPO="https://github.com/gaurav-paul9/android_kernel_oneplus_sm8550-devicetrees"
+            DT_BRANCH="lunaris-16.2"
           fi
 
           if [ -n "$CUSTOM_BOOT_URL" ]; then
@@ -115,6 +121,8 @@ jobs:
           echo "kernel_branch=$K_BRANCH" >> $GITHUB_OUTPUT
           echo "modules_repo=$M_REPO" >> $GITHUB_OUTPUT
           echo "modules_branch=$M_BRANCH" >> $GITHUB_OUTPUT
+          echo "dt_repo=$DT_REPO" >> $GITHUB_OUTPUT
+          echo "dt_branch=$DT_BRANCH" >> $GITHUB_OUTPUT
 
   build:
     name: "Build ${{ matrix.variant }}"
@@ -187,6 +195,9 @@ jobs:
 
           echo "==> Cloning Modules repository into sm8550-modules: ${{ needs.prepare.outputs.modules_repo }} (branch: ${{ needs.prepare.outputs.modules_branch }})"
           git clone --depth=1 -b "${{ needs.prepare.outputs.modules_branch }}" "${{ needs.prepare.outputs.modules_repo }}.git" sm8550-modules
+
+          echo "==> Cloning Devicetrees repository into sm8550-devicetrees: ${{ needs.prepare.outputs.dt_repo }} (branch: ${{ needs.prepare.outputs.dt_branch }})"
+          git clone --depth=1 -b "${{ needs.prepare.outputs.dt_branch }}" "${{ needs.prepare.outputs.dt_repo }}.git" sm8550-devicetrees || echo "Devicetrees clone skipped or branch not found"
 
           echo "==> Verifying and setting up oplus_cpu thermal symlinks..."
           mkdir -p sm8550/kernel/oplus_cpu
@@ -389,7 +400,14 @@ jobs:
           cd ../sm8550-modules
           MODULES_SHA=$(git rev-parse HEAD)
           MODULES_SHORT_SHA=$(git rev-parse --short HEAD)
-          cd ../sm8550
+          DT_SHA=""
+          DT_SHORT_SHA=""
+          if [ -d "${GITHUB_WORKSPACE}/sm8550-devicetrees/.git" ]; then
+            cd "${GITHUB_WORKSPACE}/sm8550-devicetrees"
+            DT_SHA=$(git rev-parse HEAD 2>/dev/null || echo "")
+            DT_SHORT_SHA=$(git rev-parse --short HEAD 2>/dev/null || echo "")
+          fi
+          cd "${GITHUB_WORKSPACE}/sm8550"
 
           VARIANT="${{ matrix.variant }}"
           ROOT_DESC="Vanilla / Clean Stock ROM Kernel"
@@ -432,8 +450,12 @@ jobs:
             echo "KERNEL_SHORT_SHA=${KERNEL_SHORT_SHA}"
             echo "MODULES_SHA=${MODULES_SHA}"
             echo "MODULES_SHORT_SHA=${MODULES_SHORT_SHA}"
+            echo "DT_SHA=${DT_SHA}"
+            echo "DT_SHORT_SHA=${DT_SHORT_SHA}"
             echo "KERNEL_REPO=${{ needs.prepare.outputs.kernel_repo }}"
             echo "MODULES_REPO=${{ needs.prepare.outputs.modules_repo }}"
+            echo "DT_REPO=${{ needs.prepare.outputs.dt_repo }}"
+            echo "DT_BRANCH=${{ needs.prepare.outputs.dt_branch }}"
             echo "VARIANT=${VARIANT}"
             echo "TARGET_IMG=${{ steps.repack.outputs.target_img }}"
             echo "ROOT_DESC=${ROOT_DESC}"

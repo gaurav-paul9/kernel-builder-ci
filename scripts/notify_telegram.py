@@ -45,8 +45,10 @@ def main():
     variants_info = {}
     kernel_short_sha = ""
     modules_short_sha = ""
+    dt_short_sha = ""
     kernel_repo = ""
     modules_repo = ""
+    dt_repo = ""
 
     for mf in sorted(meta_files):
         env_data = parse_env_file(mf)
@@ -57,10 +59,14 @@ def main():
             kernel_short_sha = env_data["KERNEL_SHORT_SHA"]
         if not modules_short_sha and env_data.get("MODULES_SHORT_SHA"):
             modules_short_sha = env_data["MODULES_SHORT_SHA"]
+        if not dt_short_sha and env_data.get("DT_SHORT_SHA"):
+            dt_short_sha = env_data["DT_SHORT_SHA"]
         if not kernel_repo and env_data.get("KERNEL_REPO"):
             kernel_repo = env_data["KERNEL_REPO"]
         if not modules_repo and env_data.get("MODULES_REPO"):
             modules_repo = env_data["MODULES_REPO"]
+        if not dt_repo and env_data.get("DT_REPO"):
+            dt_repo = env_data["DT_REPO"]
 
     if rom.lower() == "lunaris":
         kernel_repo = kernel_repo or "https://github.com/gaurav-paul9/android_kernel_oneplus_sm8550"
@@ -71,6 +77,10 @@ def main():
 
     k_link = f"<a href='{kernel_repo}'>kernel</a>" + (f" (<code>{kernel_short_sha}</code>)" if kernel_short_sha else "")
     m_link = f"<a href='{modules_repo}'>modules</a>" + (f" (<code>{modules_short_sha}</code>)" if modules_short_sha else "")
+    dt_line = ""
+    if dt_repo:
+        dt_link = f"<a href='{dt_repo}'>devicetrees</a>" + (f" (<code>{dt_short_sha}</code>)" if dt_short_sha else "")
+        dt_line = f"\n• Devicetrees: {dt_link}"
 
     # Build image bullet points
     images_text = []
@@ -99,7 +109,7 @@ def main():
 
 🔗 <b>Source Trees:</b>
 • Kernel Tree: {k_link}
-• Modules Tree: {m_link}
+• Modules Tree: {m_link}{dt_line}
 
 📦 <b>Available Boot Images:</b>
 {boot_summary}
